@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, prove that the number of solid partitions of $n$ that have exactly four one-cell extensions equals $\\tau_4(n)$.",
+      "id": "positive-sizes",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → SolidPartitionA098052.firstColumn n = SolidPartitionA098052.tau4 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A solid partition of $n$ is represented by its Ferrers diagram, a set $I\\subseteq\\mathbb{N}^4$ of $n$ cells that is downward closed in the coordinatewise order.",
+      "id": "ferrers-diagrams",
+      "lean_fragment": "def SolidPartitionA098052.IsDiagram (n : ℕ) (I : Finset (Fin 4 → ℕ)) : Prop :=\n  IsLowerSet (I : Set (Fin 4 → ℕ)) ∧ I.card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A one-cell extension of $I$ is a solid partition of $n+1$ whose diagram contains $I$.",
+      "id": "one-cell-extensions",
+      "lean_fragment": "{J : Finset (Fin 4 → ℕ) | SolidPartitionA098052.IsDiagram (n + 1) J ∧ I ⊆ J}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quantity $\\tau_4(n)$ counts the ordered quadruples $(a,b,c,d)$ of positive integers satisfying $abcd=n$.",
+      "id": "ordered-factorizations",
+      "lean_fragment": "{v : Fin 4 → ℕ | ∏ i, v i = n}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the array definition $T(n,k)$ uses size $n$ and counts partitions with exactly $k+3$ extensions, so the first column corresponds to $k=1$. If that column is indexed from row $r=4$ as in the OEIS offset convention, its entry in row $r$ counts size $r-3$ and is $\\tau_4(r-3)$.",
+      "id": "first-column-indexing",
+      "lean_fragment": "noncomputable def SolidPartitionA098052.firstColumn (n : ℕ) : ℕ :=\n  {I : Finset (Fin 4 → ℕ) |\n    SolidPartitionA098052.IsDiagram n I ∧ SolidPartitionA098052.extensions n I = 4}.ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9af195cd60b8549920609d1edd8cc4fcceb13f58",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines the diagrams and extensions by containment, selects exactly four extensions, and asserts equality with the four-factor count at every positive size.",
+      "credit": "Wouter Meeussen authored the A098052 entry dated 11 September 2004. The conjecture remark is unsigned. Vladeta Jovovic stated the rectangular-box criterion in his 30 November 2026 comment. The fixed Trureturing theorem proves the entire identity.",
+      "motivation": "The table counts four-coordinate Ferrers diagrams by their possible one-cell extensions. An identity for its first column gives the full count at every positive size in terms of ordered factorization.",
+      "statement": "For every integer $n\\ge 1$, prove that the number of solid partitions of $n$ that have exactly four one-cell extensions equals $\\tau_4(n)$.\n\nA solid partition of $n$ is represented by its Ferrers diagram, a set $I\\subseteq\\mathbb{N}^4$ of $n$ cells that is downward closed in the coordinatewise order. A one-cell extension of $I$ is a solid partition of $n+1$ whose diagram contains $I$. The quantity $\\tau_4(n)$ counts the ordered quadruples $(a,b,c,d)$ of positive integers satisfying $abcd=n$.",
+      "title": "The first-column conjecture for solid partition extensions in OEIS A098052"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限下闭集定义立体分拆，以包含关系定义单格扩张，取恰有四种扩张的分拆，并断言其数目等于有序四因子分解数。",
+      "credit": "Wouter Meeussen 是署期 2004 年 9 月 11 日的 A098052 条目作者。猜想评注未署名。Vladeta Jovovic 在 2026 年 11 月 30 日的评注中陈述长方盒刻画。Trureturing 固定定理证明完整计数恒等式。",
+      "motivation": "A098052 按单格扩张的种数统计四坐标的 Ferrers 图。第一列恒等式给出每个正大小对应的精确计数，并把它表示为有序的四因子分解数。",
+      "statement": "证明对每个整数 $n\\ge 1$，恰有四种单格扩张的 $n$ 的立体分拆共有 $\\tau_4(n)$ 个。\n\n$n$ 的立体分拆用其 Ferrers 图表示，即 $\\mathbb{N}^4$ 中按坐标逐项比较的偏序下闭、恰有 $n$ 个格点的集合 $I$。$I$ 的一种单格扩张是 $n+1$ 的一个立体分拆，其 Ferrers 图包含 $I$。$\\tau_4(n)$ 计数满足 $abcd=n$ 的有序正整数四元组 $(a,b,c,d)$。",
+      "title": "OEIS A098052 中立体分拆扩张计数表的第一列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153323-5C69-solid-partition-extensions-first-column",
+  "review_scope": {
+    "boundary_cases": "The proposition begins at size 1 and the corresponding row label is 4. There is one size-one diagram with four labelled one-cell extensions and one factorization into four ones.",
+    "correspondence": {
+      "conclusion": "For every such size the number of diagrams having exactly four extensions equals the number of ordered products of four positive integers with product n.",
+      "correspondence": "The source uses k+3 extensions at column k. Its first column k=1 has four extensions, and row label r starts at 4 with size r−3. The target directly uses the size n.",
+      "definitions": "Ferrers diagrams are finite coordinatewise downsets of labelled natural-number quadruples. An extension is a containing diagram with one more cell. The right side counts ordered positive four-factor products.",
+      "hypotheses": "The size n is a positive integer, expressed as n : ℕ with 1 ≤ n. The four labelled coordinates independently range over the zero-based natural numbers.",
+      "reviewer": "site-review-Hc9SF5-Vi60226CakpAGRRV195zhKyLw2r_zq8iSTu0",
+      "scope": "This audit covers the extension count of A098052. A098530 is the separately stated single-shrinking conjecture. Trureturing proves both counts uniformly in dimension.",
+      "source_statement": "The A098052 heading defines extension counts. Its unsigned COMMENTS line conjectures that the first column is A007426 at the shifted row label."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines both counts with Set.ncard. The fixed Trureturing declaration result at dimension four supplies the first conjunct as the proof of this exact target.",
+    "domains": "The pointwise ordered type Fin 4 → ℕ represents labelled four-dimensional coordinates. Finset represents finite diagrams. The same index type orders four factors, whose positivity follows from the positive product.",
+    "nonvacuity": "For every positive n the first-axis segment gives a diagram of size n and the tuple (n,1,1,1) gives an ordered factorization. A size-m diagram has each cell coordinate below m, and every factor of a positive product n is at most n.",
+    "preparer": "site-publication-9af195cd60b8549920609d1edd8cc4fcceb13f58",
+    "reviewer": "site-review-Hc9SF5-Vi60226CakpAGRRV195zhKyLw2r_zq8iSTu0",
+    "source_sha256": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5",
+    "target_digest": "fab857875d2a3cb11f165c4224be67ad0a3b41d89f36b394962f030d74c3c1dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wouter Meeussen"
+    ],
+    "locator": "OEIS A098052. COMMENTS, the unsigned “First column is conjectured to be” remark, read with OFFSET and EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "Wouter Meeussen authored the OEIS entry. The conjecture line is unsigned. Vladeta Jovovic’s comment of 30 November 2026 states the identity using the rectangular-box characterization. The cited Trureturing declaration proves the count for every positive size.",
+    "revision": "9af195cd60b8549920609d1edd8cc4fcceb13f58",
+    "sha256": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5"
+  },
+  "source_digest": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5",
+  "sources": {
+    "README.md": {
+      "sha256": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A four-dimensional Ferrers diagram of size n. -/\ndef SolidPartitionA098052.IsDiagram (n : ℕ) (I : Finset (Fin 4 → ℕ)) : Prop :=\n  IsLowerSet (I : Set (Fin 4 → ℕ)) ∧ I.card = n\n\n/-- The number of diagrams obtained by adding one cell. -/\nnoncomputable def SolidPartitionA098052.extensions (n : ℕ) (I : Finset (Fin 4 → ℕ)) : ℕ :=\n  {J : Finset (Fin 4 → ℕ) | SolidPartitionA098052.IsDiagram (n + 1) J ∧ I ⊆ J}.ncard\n\n/-- The first-column count indexed by diagram size. -/\nnoncomputable def SolidPartitionA098052.firstColumn (n : ℕ) : ℕ :=\n  {I : Finset (Fin 4 → ℕ) |\n    SolidPartitionA098052.IsDiagram n I ∧ SolidPartitionA098052.extensions n I = 4}.ncard\n\n/-- The number of ordered factorizations into four factors. -/\nnoncomputable def SolidPartitionA098052.tau4 (n : ℕ) : ℕ :=\n  {v : Fin 4 → ℕ | ∏ i, v i = n}.ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → SolidPartitionA098052.firstColumn n = SolidPartitionA098052.tau4 n\n",
+    "state": "preparing",
+    "target_digest": "fab857875d2a3cb11f165c4224be67ad0a3b41d89f36b394962f030d74c3c1dc"
+  },
+  "target_id": "proposition"
+}
