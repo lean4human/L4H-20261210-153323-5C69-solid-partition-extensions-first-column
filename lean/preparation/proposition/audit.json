@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size 1 is included and corresponds to offset label 4. The size-zero empty diagram is outside the universal claim.",
+      "clause": "positive-sizes",
+      "conclusion": "The equality is asserted for each positive size in the affirmative proof direction, matching the first-column conjecture.",
+      "definitions": "The left side is the number of diagrams of size n with exactly four extensions. The right side counts ordered four-factor products at that same n.",
+      "dependencies": "The target uses the preceding local definitions over Mathlib. The pinned Trureturing theorem supplies proof evidence independently of this statement.",
+      "hypotheses": "The only hypothesis on n is 1 ≤ n. The diagram and factor conditions define the two counts inside the equality.",
+      "nonvacuity": "Size 1 has the singleton origin diagram with four possible axis additions, and the unique ordered tuple of four ones.",
+      "quantifiers": "The target universally quantifies n : ℕ and admits exactly the positive integers through 1 ≤ n.",
+      "scope_and_credit": "The unsigned A098052 conjecture supplies this equality. Meeussen is the entry author and the 2004 date belongs to the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinates may be zero. Every nonempty downset contains the origin and the only size-one diagram is its singleton.",
+      "clause": "ferrers-diagrams",
+      "conclusion": "A qualifying I represents one size-n Ferrers diagram. Equality of diagrams is set equality with all four coordinate positions retained.",
+      "definitions": "Fin 4 → ℕ has four labelled coordinates, with the pointwise order. IsLowerSet on the underlying set is coordinatewise downward closure.",
+      "dependencies": "The fragment uses Mathlib finite sets, the pointwise order on functions, and the coercion from Finset to Set in IsLowerSet.",
+      "hypotheses": "A qualifying diagram has I.card = n. The main proposition applies this definition at positive n and the extension definition uses it at n + 1.",
+      "nonvacuity": "For positive n the cells with first coordinate below n and remaining coordinates zero form a size-n diagram. Every size-n diagram has coordinates below n.",
+      "quantifiers": "The diagram predicate applies to each candidate finite set I of four-coordinate natural-number cells at the chosen size n.",
+      "scope_and_credit": "This is the four-coordinate Ferrers interpretation recorded in the Trureturing archive and used for the solid partitions counted in A098052.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict enlargement follows from the size increase. At n = 1 a valid second cell is one of the four labelled unit cells.",
+      "clause": "one-cell-extensions",
+      "conclusion": "Each qualifying larger J counts as one extension of I. This matches the entry’s formulation in terms of partitions majoring the size-n partition.",
+      "definitions": "The target defines extensions using IsDiagram at n + 1 together with I ⊆ J. The size difference is exactly one cell.",
+      "dependencies": "The count uses Set.ncard on finite-set values satisfying the local diagram predicate. Finiteness follows from the size bound on coordinates.",
+      "hypotheses": "In the first-column predicate I already satisfies IsDiagram n I. The extension predicate requires J to satisfy IsDiagram (n + 1) J.",
+      "nonvacuity": "The singleton origin admits one extension in each axis direction. All size-(n + 1) candidates are subsets of a finite coordinate box.",
+      "quantifiers": "For the given diagram I of size n, the cardinality ranges over every finite diagram J of size n + 1 that contains I.",
+      "scope_and_credit": "A098052 defines this extension count in the entry heading. A098530 separately counts smaller diagrams contained in a given larger diagram.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 all four factors equal 1. The proposition excludes n = 0, where the natural product predicate would admit zero factors.",
+      "clause": "ordered-factorizations",
+      "conclusion": "The Lean tau4 count is the ordered factorization count identified in the A007426 link and used on the right of the A098052 equality.",
+      "definitions": "The product ∏ i, v i = n is the four-coordinate product abcd=n, and Set.ncard counts the tuples satisfying it.",
+      "dependencies": "The fragment uses Mathlib finite products indexed by Fin 4, natural-number multiplication, and Set.ncard.",
+      "hypotheses": "Under 1 ≤ n, v cannot have a zero coordinate because its product would be zero. Every allowed natural factor is therefore positive.",
+      "nonvacuity": "For each positive n the tuple (n,1,1,1) qualifies. Each factor is at most n since each of the other factors is positive, so the count is finite.",
+      "quantifiers": "The counting predicate ranges over all functions v from Fin 4 to ℕ. The four indices retain the order of the factors.",
+      "scope_and_credit": "A098052 COMMENTS identifies its first column with the ordered four-factor count of A007426. The archived A007426 observation repeats this count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first displayed entry 1 is at size 1 and offset label 4. The source example T(5,7) uses actual size 5 and ten extensions.",
+      "clause": "first-column-indexing",
+      "conclusion": "The shifted row label in the source comment is read as a size shift. The target equates the resulting count at size n with tau4 n.",
+      "definitions": "The entry defines T(n,k) using k+3 extensions. Selecting k=1 gives the Lean requirement extensions n I = 4.",
+      "dependencies": "The Lean count uses IsDiagram and extensions at actual size n. The source row shift is read from COMMENTS and EXAMPLE and is presentation indexing.",
+      "hypotheses": "The column selection imposes exactly four extensions. The displayed row label r starts at 4 and corresponds to size r−3.",
+      "nonvacuity": "The singleton at size 1 contributes to this column. The subsequent first entries 4 and 4 correspond to the four ordered placements of factors 2 and 3.",
+      "quantifiers": "At each positive size n the first-column predicate ranges over all finite sets I that are diagrams of size n.",
+      "scope_and_credit": "The exact-four column comes from A098052 heading and COMMENTS, interpreted with OFFSET and the example table. The later Jovovic comment states a box characterization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dd61ae903c112f5d50973faead89c3eed9608d5f9edee8f2803bfaee305a851",
+  "repository": "lean4human/L4H-20261210-153323-5C69-solid-partition-extensions-first-column",
+  "reviewer_operation": "site-review-Hc9SF5-Vi60226CakpAGRRV195zhKyLw2r_zq8iSTu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed A098052 entry heading specifies size n, inclusion into a size-(n + 1) diagram, and the exact extension count k+3. Its unsigned COMMENTS line selects the first column and names A007426 as the ordered four-factor count at the shifted index. COMMENTS and the EXAMPLE table identify size 1 with first row label 4, and the archived Ferrers reading fixes labelled coordinatewise lower sets. The frozen README and Lean definition reproduce the predicate and equality at all positive sizes. The signed 2026 note states the box characterization. The separately cited fixed Trureturing theorem proves this entire equality in its dimension-four first conjunct. A098530 concerns the independent shrinking count in the second conjunct.",
+  "source_digest": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5",
+  "target_id": "proposition"
+}
