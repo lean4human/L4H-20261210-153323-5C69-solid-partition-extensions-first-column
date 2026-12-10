@@ -24,6 +24,30 @@
           "value": "该恒等式用经典的四因子除数函数确定整列系数，将 Ferrers 图的计数化为有序因子分解的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The proposition begins at size 1 and the corresponding row label is 4. There is one size-one diagram with four labelled one-cell extensions and one factorization into four ones.",
+        "correspondence": {
+          "conclusion": "For every such size the number of diagrams having exactly four extensions equals the number of ordered products of four positive integers with product n.",
+          "correspondence": "The source uses k+3 extensions at column k. Its first column k=1 has four extensions, and row label r starts at 4 with size r−3. The target directly uses the size n.",
+          "definitions": "Ferrers diagrams are finite coordinatewise downsets of labelled natural-number quadruples. An extension is a containing diagram with one more cell. The right side counts ordered positive four-factor products.",
+          "hypotheses": "The size n is a positive integer, expressed as n : ℕ with 1 ≤ n. The four labelled coordinates independently range over the zero-based natural numbers.",
+          "reviewer": "site-review-Hc9SF5-Vi60226CakpAGRRV195zhKyLw2r_zq8iSTu0",
+          "scope": "This audit covers the extension count of A098052. A098530 is the separately stated single-shrinking conjecture. Trureturing proves both counts uniformly in dimension.",
+          "source_statement": "The A098052 heading defines extension counts. Its unsigned COMMENTS line conjectures that the first column is A007426 at the shifted row label."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines both counts with Set.ncard. The fixed Trureturing declaration result at dimension four supplies the first conjunct as the proof of this exact target.",
+        "domains": "The pointwise ordered type Fin 4 → ℕ represents labelled four-dimensional coordinates. Finset represents finite diagrams. The same index type orders four factors, whose positivity follows from the positive product.",
+        "evidence": {
+          "audit_sha256": "165e584cf64d6ad90f2b2cad21af04956b8913c77dc2db5738f571ede50dfb6b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dd61ae903c112f5d50973faead89c3eed9608d5f9edee8f2803bfaee305a851"
+        },
+        "nonvacuity": "For every positive n the first-axis segment gives a diagram of size n and the tuple (n,1,1,1) gives an ordered factorization. A size-m diagram has each cell coordinate below m, and every factor of a positive product n is at most n.",
+        "preparer": "site-publication-9af195cd60b8549920609d1edd8cc4fcceb13f58",
+        "reviewer": "site-review-Hc9SF5-Vi60226CakpAGRRV195zhKyLw2r_zq8iSTu0",
+        "source_sha256": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5",
+        "target_digest": "fab857875d2a3cb11f165c4224be67ad0a3b41d89f36b394962f030d74c3c1dc"
+      },
       "source": {
         "authors": [
           "Wouter Meeussen"
@@ -34,7 +58,7 @@
         "revision": "9af195cd60b8549920609d1edd8cc4fcceb13f58",
         "sha256": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fab857875d2a3cb11f165c4224be67ad0a3b41d89f36b394962f030d74c3c1dc"
     }
   }
