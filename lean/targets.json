@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153323-5C69-solid-partition-extensions-first-column",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, prove that the number of solid partitions of $n$ that have exactly four one-cell extensions equals $\\tau_4(n)$.\n\nA solid partition of $n$ is represented by its Ferrers diagram, a set $I\\subseteq\\mathbb{N}^4$ of $n$ cells that is downward closed in the coordinatewise order. A one-cell extension of $I$ is a solid partition of $n+1$ whose diagram contains $I$. The quantity $\\tau_4(n)$ counts the ordered quadruples $(a,b,c,d)$ of positive integers satisfying $abcd=n$.",
+          "title": "The first-column conjecture for solid partition extensions in OEIS A098052",
+          "value": "The identity gives the entire first column from the classical four-factor divisor function, expressing a count of Ferrers diagrams by an ordered factorization count."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 1$，恰有四种单格扩张的 $n$ 的立体分拆共有 $\\tau_4(n)$ 个。\n\n$n$ 的立体分拆用其 Ferrers 图表示，即 $\\mathbb{N}^4$ 中按坐标逐项比较的偏序下闭、恰有 $n$ 个格点的集合 $I$。$I$ 的一种单格扩张是 $n+1$ 的一个立体分拆，其 Ferrers 图包含 $I$。$\\tau_4(n)$ 计数满足 $abcd=n$ 的有序正整数四元组 $(a,b,c,d)$。",
+          "title": "OEIS A098052 中立体分拆扩张计数表的第一列猜想",
+          "value": "该恒等式用经典的四因子除数函数确定整列系数，将 Ferrers 图的计数化为有序因子分解的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wouter Meeussen"
+        ],
+        "locator": "OEIS A098052. COMMENTS, the unsigned “First column is conjectured to be” remark, read with OFFSET and EXAMPLE.",
+        "path": "README.md",
+        "prior_credit": "Wouter Meeussen authored the OEIS entry. The conjecture line is unsigned. Vladeta Jovovic’s comment of 30 November 2026 states the identity using the rectangular-box characterization. The cited Trureturing declaration proves the count for every positive size.",
+        "revision": "9af195cd60b8549920609d1edd8cc4fcceb13f58",
+        "sha256": "d41a727bf91dc8c4095ec3def96b9eebd14e53952172dce86d6b8b03cd11d2f5"
+      },
+      "state": "preparing",
+      "target_digest": "fab857875d2a3cb11f165c4224be67ad0a3b41d89f36b394962f030d74c3c1dc"
+    }
+  }
 }
